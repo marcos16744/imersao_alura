@@ -5,19 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alura Album - Copa do Mundo Tech</title>
-    <!-- Google Fonts -->
+   
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap"
         rel="stylesheet">
-    <!-- Style -->
+    
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Sound Control -->
+    
     <button id="sound-toggle" class="sound-btn" aria-label="Alternar som">
         <svg class="sound-icon-on" viewBox="0 0 24 24" width="24" height="24">
             <path fill="currentColor"
@@ -29,7 +29,7 @@
         </svg>
     </button>
 
-    <!-- Navigation Arrows -->
+    
     <button id="btn-prev" class="nav-btn nav-btn-left" aria-label="Página Anterior">
         <svg viewBox="0 0 24 24" width="36" height="36">
             <path fill="currentColor" d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" />
@@ -41,11 +41,11 @@
         </svg>
     </button>
 
-    <!-- Album Container -->
+    
     <div class="album-viewport" id="album-viewport">
         <div class="flip-book" id="book">
 
-            <!-- PAGINA 0: CAPA -->
+           
             <div class="page page-cover" data-density="hard">
                 <div class="page-content cover-content">
                     <div class="cover-header">
@@ -57,7 +57,7 @@
                         <div class="cover-art">
                             <div class="art-grid"></div>
 
-                            <!-- Floating Mini Cards Silhouette Collage -->
+                            
                             <div class="mini-card mc-turing">
                                 <div class="mc-avatar">AI</div>
                                 <span class="mc-num">#01</span>
@@ -71,7 +71,7 @@
                                 <span class="mc-num">#20</span>
                             </div>
 
-                            <!-- Central Glowing 3D Tech Sphere -->
+                           
                             <div class="tech-sphere">
                                 <div class="sphere-core">
                                     <svg class="art-logo" viewBox="0 0 24 24">
@@ -90,7 +90,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 1: IA -->
+
             <div class="page page-left">
                 <div class="page-content">
                     <div class="page-header">
@@ -128,7 +128,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 2: PYTHON -->
+            
             <div class="page page-right">
                 <div class="page-content">
                     <div class="page-header">
@@ -166,7 +166,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 3: BANCO DE DADOS -->
+           
             <div class="page page-left">
                 <div class="page-content">
                     <div class="page-header">
@@ -204,7 +204,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 4: SISTEMAS OPERACIONAIS -->
+        
             <div class="page page-right">
                 <div class="page-content">
                     <div class="page-header">
@@ -242,7 +242,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 5: BRASIL - PARTE 1 -->
+
             <div class="page page-left">
                 <div class="page-content">
                     <div class="page-header">
@@ -280,7 +280,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 6: BRASIL - PARTE 2 -->
+            
             <div class="page page-right">
                 <div class="page-content">
                     <div class="page-header">
@@ -318,7 +318,7 @@
                 </div>
             </div>
 
-            <!-- PAGINA 7: CONTRACAPA -->
+            
             <div class="page page-cover-back" data-density="hard">
                 <div class="page-content cover-back-content">
                     <div class="cover-back-header">
@@ -335,7 +335,7 @@
                         </p>
                         <div class="barcode-container">
                             <div class="barcode">
-                                <!-- Simulated barcode lines -->
+                                
                                 <div class="bar"></div>
                                 <div class="bar thin"></div>
                                 <div class="bar"></div>
@@ -359,9 +359,9 @@
         </div>
     </div>
 
-    <!-- Page Flip Library -->
+   
     <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
-    <!-- Logic -->
+    
     <script src="app.js"></script>
 </body>
 

@@ -1,43 +1,33 @@
-// ===================================================
-// CONFIGURAÇÃO DA API
-// Quando o frontend for servido pelo FastAPI (Dia 3), a API está
-// no mesmo servidor — usamos uma URL relativa ou o endereço completo.
-// ===================================================
 const API_BASE_URL = "http://localhost:8000";
 
-// ===================================================
-// FUNÇÃO: Preenche os slots do álbum com imagens da API
-// Esta função é chamada após o álbum ser inicializado.
-// ===================================================
 async function preencherFigurinhas() {
     try {
-        // 1. Busca as figurinhas disponíveis na API
+
         const response = await fetch(`${API_BASE_URL}/figurinhas`);
 
         if (!response.ok) {
             throw new Error(`Erro na API: ${response.status} ${response.statusText}`);
         }
 
-        // 2. Converte o JSON em array JavaScript
+
         const figurinhas = await response.json();
 
-        // 3. Cria um Map de id → figurinha para lookup rápido
-        //    Ex: 1 → { id: 1, nome: "Alan Turing", imagem_url: "/imgs/01-alan-turing.jpg" }
+
         const porId = new Map(figurinhas.map(f => [f.id, f]));
 
-        // 4. Percorre todos os slots do HTML
+
         const slots = document.querySelectorAll(".sticker-slot");
 
         for (const slot of slots) {
             const slotNumeroEl = slot.querySelector(".slot-number");
             if (!slotNumeroEl) continue;
 
-            // Extrai o número do slot: "#01" → 1
+            
             const id = parseInt(slotNumeroEl.textContent.replace("#", ""), 10);
 
             if (!porId.has(id)) continue;
 
-            // A figurinha existe: insere a imagem
+           
             const figurinha = porId.get(id);
 
             const img = document.createElement("img");
@@ -70,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let isMuted = false;
     let pageFlip = null;
 
-    // 1. Initialize St.PageFlip
+    
     try {
         pageFlip = new St.PageFlip(bookElement, {
             width: 550, // Base page width
@@ -90,7 +80,7 @@ document.addEventListener("DOMContentLoaded", () => {
             flippingTime: 800 // Transição mais ágil e snappier (800ms em vez de 1000ms)
         });
 
-        // Load pages from HTML
+        
         pageFlip.loadFromHTML(document.querySelectorAll(".page"));
 
         // Estado de arraste personalizado
@@ -100,7 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let startY = 0;
         let dragStarted = false;
 
-        // Monitora o mousedown/touchstart em cada página para iniciar a intenção de arraste
+        
         document.querySelectorAll(".page").forEach((page, index) => {
             page.addEventListener("mousedown", (e) => {
                 if (e.target.closest("button") || e.target.closest("a")) return;
@@ -122,7 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Executa o movimento de dobra apenas se o mouse/dedo se mover além de um limiar (threshold)
+        
         const handleMove = (clientX, clientY, isTouch = false) => {
             if (!isClicking || !activeDragPage) return;
             
@@ -132,12 +122,12 @@ document.addEventListener("DOMContentLoaded", () => {
             
             const bookRect = bookElement.getBoundingClientRect();
 
-            // Só ativa o flip se mover mais de 10px (evita disparar ao clicar e soltar estático)
+         
             if (distance > 10 && !dragStarted) {
                 dragStarted = true;
                 let cornerX, cornerY;
                 
-                // Determina canto vertical (topo vs base) em coordenadas relativas ao livro
+               
                 const centerY = bookRect.top + bookRect.height / 2;
                 if (startY < centerY) {
                     cornerY = 0; // Canto superior
@@ -145,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     cornerY = bookRect.height; // Canto inferior
                 }
 
-                // Determina canto horizontal (direita vs esquerda) em coordenadas relativas ao livro
+               
                 if (activeDragPage.index % 2 === 0) {
                     cornerX = bookRect.width; // Canto direito
                 } else {
@@ -200,18 +190,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Show book after successful initialization
+        
         bookElement.style.display = "block";
 
-        // Dia 3: Busca as figurinhas da API e preenche o álbum
-        // A função é async, chamamos sem await para não bloquear a inicialização do álbum
+        
         preencherFigurinhas();
 
     } catch (error) {
         console.error("Erro ao inicializar a biblioteca PageFlip:", error);
     }
 
-    // 2. Sound Effect Generator (Web Audio API)
     function playPaperTurnSound() {
         if (isMuted) return;
 
@@ -226,13 +214,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
             const data = buffer.getChannelData(0);
 
-            // Synthesize white noise with a custom page-flip volume envelope
             for (let i = 0; i < bufferSize; i++) {
                 const progress = i / bufferSize;
-                // Noise value between -1 and 1
+                
                 const noise = Math.random() * 2 - 1;
 
-                // Volume envelope: smooth curve that peaks around 30% of the duration
+                
                 let envelope = 0;
                 if (progress < 0.3) {
                     envelope = progress / 0.3; // Rapid ramp up
@@ -240,31 +227,31 @@ document.addEventListener("DOMContentLoaded", () => {
                     envelope = (1 - progress) / 0.7; // Smooth decay
                 }
 
-                // Add minor irregular spikes to simulate paper friction/crackle
+                
                 const paperCrackle = Math.random() > 0.985 ? (Math.random() * 2 - 1) * 0.35 : 0;
 
                 data[i] = (noise * 0.65 + paperCrackle) * envelope * 0.12;
             }
 
-            // Create nodes
+
             const noiseNode = audioCtx.createBufferSource();
             noiseNode.buffer = buffer;
 
-            // Bandpass filter to extract the "whoosh" sound of paper shuffling
+            
             const bandpassFilter = audioCtx.createBiquadFilter();
             bandpassFilter.type = "bandpass";
             bandpassFilter.Q.value = 2.0;
 
-            // Dynamic frequency sweep: starts at 1500Hz, sweeps down to 350Hz (sound of page moving away)
+            
             bandpassFilter.frequency.setValueAtTime(1500, audioCtx.currentTime);
             bandpassFilter.frequency.exponentialRampToValueAtTime(350, audioCtx.currentTime + duration);
 
-            // Lowpass filter to remove harsh high-frequency digital artifacts
+            
             const lowpassFilter = audioCtx.createBiquadFilter();
             lowpassFilter.type = "lowpass";
             lowpassFilter.frequency.setValueAtTime(3800, audioCtx.currentTime);
 
-            // Connect graph: Source -> Bandpass -> Lowpass -> Destination
+        
             noiseNode.connect(bandpassFilter);
             bandpassFilter.connect(lowpassFilter);
             lowpassFilter.connect(audioCtx.destination);
@@ -275,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // 3. Audio State Controls
+    
     soundToggle.addEventListener("click", () => {
         isMuted = !isMuted;
         if (isMuted) {
@@ -287,28 +274,27 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 4. Navigation controls and events
+    
     if (pageFlip) {
-        // Play turn sound when page starts flipping
+       
         pageFlip.on("changeState", (e) => {
             if (e.data === "flipping") {
                 playPaperTurnSound();
             }
         });
 
-        // Discrete arrow toggle depending on current page
+        
         pageFlip.on("flip", (e) => {
             const currentPage = e.data;
             const totalPages = pageFlip.getPageCount();
 
-            // Hide left button on cover page
             if (currentPage === 0) {
                 btnPrev.classList.add("hidden");
             } else {
                 btnPrev.classList.remove("hidden");
             }
 
-            // Hide right button on back cover
+            
             if (currentPage === totalPages - 1) {
                 btnNext.classList.add("hidden");
             } else {
@@ -316,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Click events for navigational arrows
+        
         btnPrev.addEventListener("click", () => {
             pageFlip.flipPrev();
         });
@@ -325,7 +311,7 @@ document.addEventListener("DOMContentLoaded", () => {
             pageFlip.flipNext();
         });
 
-        // Keyboard events for navigational arrows
+        
         document.addEventListener("keydown", (e) => {
             if (e.key === "ArrowLeft") {
                 pageFlip.flipPrev();
@@ -334,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        // Hide left button initially since start page is 0
+       
         btnPrev.classList.add("hidden");
     }
 });

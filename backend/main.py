@@ -7,7 +7,6 @@ import glob
 # Inicializa o servidor FastAPI
 app = FastAPI()
 
-# 1. Configura o middleware CORS para aceitar requisições de qualquer origem
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -16,14 +15,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 2. Defina caminhos absolutos para a pasta de imagens
 PASTA_BASE = os.path.dirname(os.path.abspath(__file__))
 PASTA_IMAGENS = os.path.join(PASTA_BASE, "figurinhas")
 
-# 3. Lista "figurinhas" com as 30 figurinhas da Copa do Mundo Tech.
-# O imagem_url deve apontar para "/figurinhas/{id}/imagem".
-# Deixamos ativas apenas as figurinhas cujas imagens existem na pasta figurinhas/.
-# A figurinha de ID 30 ("Você") está comentada pois não possui imagem correspondente.
+
 figurinhas = [
     {
         "id": 1,
@@ -207,20 +202,18 @@ figurinhas = [
     }
 ]
 
-# 4. Endpoint GET "/figurinhas" que retorna a lista das figurinhas ativas
 @app.get("/figurinhas")
 def listar_figurinhas():
     return figurinhas
 
-# 5. Endpoint GET "/figurinhas/{id}/imagem"
 @app.get("/figurinhas/{id}/imagem")
 def obter_imagem(id: int):
-    # Procura arquivos com prefixo "{id:02d}[!0-9]*" na pasta de imagens
+    # Localiza a imagem correspondente ao ID informado
     padrao = os.path.join(PASTA_IMAGENS, f"{id:02d}[!0-9]*")
     arquivos = glob.glob(padrao)
     
     if not arquivos:
         raise HTTPException(status_code=404, detail="Imagem não encontrada")
     
-    # Retorna FileResponse com o primeiro arquivo correspondente encontrado
+    # Retorna a primeira imagem encontrada
     return FileResponse(arquivos[0])

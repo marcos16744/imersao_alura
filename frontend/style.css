@@ -26,7 +26,7 @@ body {
   position: relative;
 }
 
-/* Sound & Control UI */
+
 .sound-btn {
   position: absolute;
   top: 20px;
@@ -56,7 +56,7 @@ body {
   display: none !important;
 }
 
-/* Navigation UI */
+
 .nav-btn {
   position: absolute;
   top: 50%;
@@ -92,7 +92,7 @@ body {
   right: 30px;
 }
 
-/* Album Layout Container */
+
 .album-viewport {
   position: relative;
   width: 1100px;
@@ -111,7 +111,6 @@ body {
   display: none; /* Shown after initialization */
 }
 
-/* Individual Pages */
 .page {
   width: 550px;
   height: 800px;
@@ -128,7 +127,7 @@ body {
   cursor: grabbing; /* Mão fechada durante o clique na página */
 }
 
-/* Global dragging cursor override */
+
 body.dragging, 
 body.dragging * {
   cursor: grabbing !important;
@@ -145,7 +144,7 @@ body.dragging * {
   position: relative;
 }
 
-/* Page Lombada Crease Shadows */
+
 .page:nth-child(even):not(:last-child) .page-content::after {
   content: '';
   position: absolute;
@@ -170,7 +169,7 @@ body.dragging * {
   z-index: 10;
 }
 
-/* Page Header & Badge */
+
 .page-header {
   margin-bottom: 25px;
   display: flex;
@@ -203,7 +202,7 @@ body.dragging * {
   color: var(--color-deep-blue);
 }
 
-/* Stickers Grid Layout */
+
 .stickers-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -212,7 +211,7 @@ body.dragging * {
   flex: 1;
 }
 
-/* Individual Sticker Slots */
+
 .sticker-slot {
   background-color: rgba(1, 22, 118, 0.03);
   border: 2px dashed rgba(4, 41, 188, 0.35);
@@ -277,10 +276,7 @@ body.dragging * {
   color: #626C84;
 }
 
-/* ===================================================
-   FIGURINHAS PREENCHIDAS (adicionado no Dia 3)
-   Estilos para as imagens inseridas via JavaScript
-   =================================================== */
+
 
 .sticker-img {
   position: absolute;
@@ -294,19 +290,19 @@ body.dragging * {
   animation: sticker-aparecer 0.5s ease-out forwards;
 }
 
-/* Slot com imagem: remove padding e corta o overflow */
+
 .sticker-slot:has(.sticker-img) {
   padding: 0;
   overflow: hidden;
 }
 
-/* Esconde número e role quando há imagem no slot */
+
 .sticker-slot:has(.sticker-img) .slot-number,
 .sticker-slot:has(.sticker-img) .slot-role {
   display: none;
 }
 
-/* Nome como overlay centralizado na base da imagem */
+
 .sticker-slot:has(.sticker-img) .slot-name {
   position: absolute;
   bottom: 0;
@@ -325,7 +321,7 @@ body.dragging * {
   pointer-events: none;
 }
 
-/* Animação de "colar" a figurinha */
+
 @keyframes sticker-aparecer {
   from {
     opacity: 0;
@@ -337,7 +333,7 @@ body.dragging * {
   }
 }
 
-/* Slot quando a figurinha está colada (imagem carregou com sucesso) */
+
 .slot-preenchido {
   border-style: solid !important;
   border-color: var(--color-dev-blue) !important;
@@ -348,7 +344,7 @@ body.dragging * {
   box-shadow: 0 4px 16px rgba(31, 83, 229, 0.2) !important;
 }
 
-/* Page Footer */
+
 .page-footer {
   margin-top: 15px;
   font-size: 0.8rem;
@@ -359,7 +355,7 @@ body.dragging * {
   padding-top: 8px;
 }
 
-/* CAPA (Cover) CSS */
+
 .page-cover {
   background-color: #070709;
   background-image: radial-gradient(circle at center, #0e1220 0%, #060608 100%);
@@ -415,7 +411,7 @@ body.dragging * {
   gap: 10px;
 }
 
-/* Glitch Typography Effect */
+
 .glitch {
   position: relative;
   color: var(--color-white-snow);
@@ -517,7 +513,7 @@ body.dragging * {
     linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
 }
 
-/* Floating Mini Cards Collage */
+
 .mini-card {
   position: absolute;
   width: 50px;
@@ -599,7 +595,7 @@ body.dragging * {
   50% { transform: rotate(18deg) translateY(-5px); }
 }
 
-/* Central Glowing 3D Tech Sphere */
+
 .tech-sphere {
   position: relative;
   width: 110px;
@@ -688,7 +684,7 @@ body.dragging * {
   opacity: 0.5;
 }
 
-/* CREDITS PAGE CSS */
+
 .credits-content {
   background-color: var(--color-white-snow);
 }
@@ -747,7 +743,7 @@ body.dragging * {
   margin-top: 15px;
 }
 
-/* CONTRACAPA (Back Cover) CSS */
+
 .page-cover-back {
   background-color: var(--color-blue-universe);
   background-image: linear-gradient(225deg, var(--color-blue-universe) 0%, var(--color-new-black) 100%);
@@ -837,7 +833,7 @@ body.dragging * {
   opacity: 0.5;
 }
 
-/* Responsiveness & Mobile Adaptations */
+
 @media (max-width: 1200px) {
   .album-viewport {
     width: 900px;
@@ -902,7 +898,7 @@ body.dragging * {
 }
 
 @media (max-width: 768px) {
-  /* In portrait/mobile mode, StPageFlip will show single pages */
+
   .album-viewport {
     width: 100%;
     max-width: 480px;
