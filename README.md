@@ -160,9 +160,12 @@ ou utilize a extensão **Live Server** no VS Code.
 
 
 ```
-<img width="1439" height="805" alt="album_alura" src="https://github.com/user-attachments/assets/0f97a703-3858-498c-8fa1-16807c260f43" />
 
-<img width="1439" height="811" alt="alura_github_readme" src="https://github.com/user-attachments/assets/b76238b5-30ea-4744-9d90-0f0715857d61" />
+![Tela Inicial](assets/tela1.png)
+
+![Backend](assets/tela2.png)
+
+![API](assets/tela3.png)
 
 ```
 
