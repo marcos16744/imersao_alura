@@ -167,7 +167,7 @@ ou utilize a extensão **Live Server** no VS Code.
 
 ![API](assets/tela3.png)
 
-```
+
 
 ---
 
