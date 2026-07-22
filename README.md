@@ -165,8 +165,6 @@ ou utilize a extensão **Live Server** no VS Code.
 
 ![Backend](assets/tela2.png)
 
-![API](assets/tela3.png)
-
 
 
 ---
