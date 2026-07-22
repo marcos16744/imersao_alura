@@ -159,7 +159,7 @@ ou utilize a extensão **Live Server** no VS Code.
 # 📸 Resultado do Projeto
 
 
-```
+
 
 ![Tela Inicial](assets/tela1.png)
 
